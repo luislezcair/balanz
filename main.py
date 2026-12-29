@@ -40,7 +40,7 @@ def get_quotes(balanz: Balanz, quotes: list[str]):
 
     account_tickers = account.keys()
 
-    data = [
+    data : list[list[str | date | float]] = [
         ["Ticker", "Fecha", "Valor", "Compra", "Venta"]
     ]
 

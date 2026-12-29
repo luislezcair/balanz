@@ -10,7 +10,7 @@ BALANZ_BASE_URL = "https://clientes.balanz.com/api/v1"
 DEFAULT_HEADERS = {
     "Content-Type": "application/json",
     "Accept": "application/json",
-    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64; rv:102.0) Gecko/20100101 Firefox/102.0"
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0"
 }
 
 TOKEN_VALID_TIME = timedelta(seconds=900)
@@ -72,8 +72,9 @@ class Balanz:
         }
 
         payload = {
+            "idAplicacion": 1,
+            "source": "WebV2",
             "user": self.username,
-            "source": "WebV2"
         }
 
         r = requests.post(f"{BALANZ_BASE_URL}/auth/init", json=payload, headers=DEFAULT_HEADERS, params=params)
@@ -95,16 +96,17 @@ class Balanz:
         nonce = self._get_login_nonce()
 
         payload = {
-            "user": self.username,
-            "pass": self.password,
+            "idDispositivo": "fa5220cd-10ae-4bca-bb45-9b29cc4186a5",
+            "Nombre": "Windows 10 Firefox 162.0",
             "nonce": nonce,
-            "NombreDispositivo": "Firefox 121.0",
-            "idDispositivo": "c54662d6-b273-48d2-9a94-1a85a9adb69f",
+            "pass": self.password,
+            "sc": 1,
             "SistemaOperativo": "Windows",
-            "VersionSO": "10",
             "source": "WebV2",
             "TipoDispositivo": "Web",
-            "VersionAPP": "2.10.0"
+            "user": self.username,
+            "VersionAPP": "3.0.17",
+            "VersionSO": "10",
         }
 
         params = {
