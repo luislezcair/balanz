@@ -1,0 +1,28 @@
+[project]
+name = "stock-scrapper"
+version = "0.1.0"
+description = "Exports stock and bond quotes from Balanz to a spreadsheet"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pyexcel>=0.7.10",
+    "pyexcel-ods3>=0.6.3",
+    "pyexcel-xlsx>=0.6.2",
+    "python-dotenv>=1.2.5",
+    "requests>=2.34.2",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+# pycodestyle, pyflakes, import sorting, pyupgrade, bugbear
+select = ["E", "W", "F", "I", "UP", "B"]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.8",
+]

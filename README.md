@@ -17,22 +17,25 @@ The script will read the quotes from the `quotes.json` file and write to an outp
 
 ### Installation
 
-Create and setup a new virtualenv:
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then install the project dependencies (this creates the `.venv` virtualenv for you):
 
 ```sh
-python -m venv env
-source env/bin/activate
-pip install --upgrade pip setuptools
+uv sync
 ```
 
-Install the project dependencies:
+Run the script. You need to pass the path to the output file as a parameter to the script:
 
 ```sh
-pip install -r requirements.txt
+uv run main.py output.ods
 ```
 
-Run the script. You need to pass the path to this file as a parameter to the script:
+### Development
+
+Lint and format the code with [ruff](https://docs.astral.sh/ruff/):
 
 ```sh
-python main.py output.ods
+uv run ruff check --fix
+uv run ruff format
 ```
+
+Use `uv add <package>` to add a dependency.

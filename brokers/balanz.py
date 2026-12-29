@@ -1,8 +1,10 @@
-from typing import Literal
-from datetime import datetime, timedelta
 import json
-import requests
+from datetime import datetime, timedelta
+from typing import Literal
+
 import dotenv
+import requests
+
 dotenv.load_dotenv()
 
 BALANZ_BASE_URL = "https://clientes.balanz.com/api/v1"
