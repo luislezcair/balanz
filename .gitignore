@@ -158,3 +158,6 @@ balanz_token.json
 # Output files
 *.ods
 *.xlsx
+
+# Personal holdings, see quotes.example.json
+quotes.json

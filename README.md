@@ -11,10 +11,33 @@ PPI_SANDBOX=false
 
 Prices are for 24 hour settlement. Bonds, ONs and LETRAS are reported per 1 nominal (PPI quotes them per 100). A ticker that PPI does not list gets a price of 1.
 
-`brokers/balanz.py` is kept for reference, but it is no longer used.
+> **Balanz is deprecated.** Balanz now uses Cloudflare to filter automated requests, so the integration stopped working. Quotes now come from PPI, which provides an official API. `brokers/balanz.py` is kept for reference only: the script no longer uses it.
 
-The script will read the quotes from the `quotes.json` file and write to an output file in ODS format (OpenOffice spreadsheet) that you can link to or open in Excel. You should add/remove the stocks/bonds/CEDEARS or whatever you want the prices for in this file. Just the ticker, one per line in JSON format.
+## Your quotes file
 
+The script reads your tickers from `quotes.json`, which is not tracked by git because it holds your positions. Create your own from the example, then edit it:
+
+```sh
+cp quotes.example.json quotes.json
+```
+
+Each entry is either a ticker, or a ticker with the quantity you hold:
+
+```json
+[
+    "AAPL",
+    {"ticker": "AL35", "quantity": 1500}
+]
+```
+
+`quantity` is the total number of nominals you hold, adding up all your brokers. It is only used for the cash flows of bonds and ONs: without it they get a price but no cash flows. Count each holding once: AL30, AL30D and AL30C are the same bond.
+
+## Output
+
+The script writes an ODS file (OpenOffice spreadsheet) that you can link to or open in Excel, with these sheets:
+
+- `Titulos`: date, last, buy and sell price of every ticker.
+- `Flujos` (only with `--flows`): future payments of your bonds and ONs, sorted by date. Amounts are for your quantity, and `Residual` is the fraction of the principal outstanding before each payment.
 
 ### Installation
 
@@ -28,6 +51,12 @@ Run the script. You need to pass the path to the output file as a parameter to t
 
 ```sh
 uv run main.py output.ods
+```
+
+The cash flows are not retrieved by default. Add `--flows` to also write the `Flujos` sheet:
+
+```sh
+uv run main.py output.ods --flows
 ```
 
 ### Development

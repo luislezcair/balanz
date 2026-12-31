@@ -1,0 +1,8 @@
+[
+    "AAPL",
+    "KO",
+    "MELI",
+    {"ticker": "AL35", "quantity": 1500},
+    {"ticker": "GD41", "quantity": 800},
+    {"ticker": "YMCXO", "quantity": 2000}
+]
