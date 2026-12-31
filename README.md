@@ -1,16 +1,17 @@
-# Balanz
+# PPI
 
-Define the following env vars:
+Quotes come from the [PPI (Portfolio Personal Inversiones) API](https://itatppi.github.io/ppi-official-api-docs/). Activate the API service in your PPI account (Gestiones tab) to get your keys, then define the following env vars:
 
 ```env
-BALANZ_USER=<your balanz user name>
-BALANZ_PASSWORD=<your balanz password>
-BALANZ_ACCOUNT_ID=<your balanz account id>
+PPI_PUBLIC_KEY=<your PPI public key>
+PPI_PRIVATE_KEY=<your PPI private key>
+# Optional: set to true to use the sandbox environment with sandbox keys
+PPI_SANDBOX=false
 ```
 
-To get your account ID you can check the DevTools from your browser and find a call to this endpoint
+Prices are for 24 hour settlement. Bonds, ONs and LETRAS are reported per 1 nominal (PPI quotes them per 100). A ticker that PPI does not list gets a price of 1.
 
-`https://clientes.balanz.com/api/v1/estadodecuenta/<account_id>?Fecha=20231115&ta=1&idMoneda=1`
+`brokers/balanz.py` is kept for reference, but it is no longer used.
 
 The script will read the quotes from the `quotes.json` file and write to an output file in ODS format (OpenOffice spreadsheet) that you can link to or open in Excel. You should add/remove the stocks/bonds/CEDEARS or whatever you want the prices for in this file. Just the ticker, one per line in JSON format.
 
